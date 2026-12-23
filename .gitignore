@@ -1,0 +1,10 @@
+# Local personal health data and original app exports
+data/private/
+outputs/private/
+huawei_cycling_records.csv
+cycling_power_records.csv
+pepapp_calendar_records.csv
+cycling_merged_private.csv
+cycling_match_review.csv
+__pycache__/
+*.pyc
