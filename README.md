@@ -17,7 +17,7 @@ How is the menstrual cycle associated with my cycling performance?
 | Average power (W) | Average cycling power does not differ between calendar groups. | Average cycling power differs between calendar groups. |
 | Estimated active calories per minute | Estimated active energy expenditure per minute does not differ between calendar groups. | Estimated active energy expenditure per minute differs between calendar groups. |
 
-The primary comparison will use days marked as menstruation and other calendar days. If the cycle phase markers can be verified, I will explore more detailed phase comparisons as a secondary analysis. The three hypotheses are two-sided. I plan to use an alpha level of 0.05 and consider multiple testing and sample size when interpreting the results. Cadence, maximum heart rate, speed, distance, duration, normalized power and training load will be examined as supporting variables.
+The primary comparison will use days marked as menstruation and other calendar days. The calendar marker meanings have been clarified: menstruation, estimated ovulation window (including peak marker), and PMS. Short unmarked intervals bracketed by appropriate markers are classified as estimated post-menstruation follicular or pre-PMS luteal periods; uncertain intervals remain unclassified. Detailed phase comparisons will be secondary and depend on group sizes. The three hypotheses are two-sided. I plan to use an alpha level of 0.05 and consider multiple testing and sample size when interpreting the results. Cadence, maximum heart rate, speed, distance, duration, normalized power and training load will be examined as supporting variables.
 
 ## Data Sources
 
@@ -38,7 +38,7 @@ The [data collection notes](docs/data_collection.md) describe the source records
 2. Remove repeated screenshots and match workouts using date, start time and duration, keeping distinct same-day rides separate. Leave uncertain matches unresolved.
 3. Join dated rides to the calendar. Treat the calendar markers as app records rather than confirmed physiological cycle phases.
 4. Perform exploratory data analysis using descriptive statistics and visualizations.
-5. For the heart-rate comparison, use matched indoor rides with comparable power values, accounting for power and duration where the sample permits. For average power, use the consistently reported indoor power source. For estimated active calories per minute, use Huawei active calories divided by session duration. Analyze outdoor records separately where appropriate.
+5. For the heart-rate comparison, use matched indoor rides with comparable power values, accounting for power and duration where the sample permits. For average power, consider CYCPLUS and Zwift separately or account for recording source; their measurement methods have not been verified as equivalent. For estimated active calories per minute, use Huawei active calories divided by session duration. Analyze outdoor records separately where appropriate.
 6. Assess statistical test assumptions, repeated observations, effect sizes and uncertainty before interpreting associations. If the data are too limited for a reliable test, report the descriptive results instead.
 
 ## Limitations and Privacy
@@ -56,4 +56,4 @@ Original screenshots, exact menstrual dates, individual-level health measurement
 - [ ] Statistical analysis and interpretation
 - [ ] Final presentation
 
-The preparation code is in [scripts/prepare_data.py](scripts/prepare_data.py). Unconfirmed records remain available privately for review; no statistical hypothesis has been tested yet.
+The preparation code is in [scripts/prepare_data.py](scripts/prepare_data.py). The Zwift activity list resolved all previously undated Zwift records; five CYCPLUS records and four Huawei outdoor records still lack readable dates. Unconfirmed records remain available privately for review; no statistical hypothesis has been tested yet.

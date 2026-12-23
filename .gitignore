@@ -8,3 +8,4 @@ cycling_merged_private.csv
 cycling_match_review.csv
 __pycache__/
 *.pyc
+zwift_activity_dates.csv

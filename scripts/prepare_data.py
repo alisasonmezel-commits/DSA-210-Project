@@ -51,14 +51,44 @@ def validate_workouts(rows):
                 raise ValueError("Inconsistent values: " + r["record_id"])
 
 
+def recover_zwift_dates(power, activities):
+    """Match detailed Zwift records to dated list entries by four visible metrics."""
+    entries = [dict(row) for row in power]
+    candidates = {}
+    for i, row in enumerate(entries):
+        if row["source"] != "Zwift Companion" or row["date"]:
+            continue
+        candidates[i] = [
+            j for j, listing in enumerate(activities)
+            if float(row["distance_km"]) == float(listing["distance_km"])
+            and float(row["elevation_gain_m"]) == float(listing["elevation_gain_m"])
+            and abs(float(row["calories_kcal"]) - float(listing["calories_kcal"])) <= 1
+            and row["duration_hms"].startswith(listing["duration_display"])
+        ]
+    counts = Counter(j for options in candidates.values() for j in options)
+    for i, options in candidates.items():
+        if len(options) == 1 and counts[options[0]] == 1:
+            listing = activities[options[0]]
+            date.fromisoformat(listing["date"])
+            entries[i]["date"] = listing["date"]
+            entries[i]["date_time_status"] = "zwift_activity_list_date"
+    return entries
+
+
 def candidate(huawei, power):
-    """Both date and time must be visible; never use duration alone to join."""
-    if (huawei["ride_type"] != "indoor" or power["source"] != "CYCPLUS Fit"
-            or not huawei["date"] or huawei["date"] != power["date"]
+    """Require the same date; Zwift date-only matches are separately labeled."""
+    if (huawei["ride_type"] != "indoor" or not huawei["date"]
+            or huawei["date"] != power["date"]):
+        return None
+    hd, pd = seconds(huawei["duration_hms"]), seconds(power["duration_hms"])
+    if power["source"] == "Zwift Companion":
+        if power.get("date_time_status") == "zwift_activity_list_date" and abs(hd - pd) <= 120:
+            return (huawei["record_id"], "zwift_date_duration", "", abs(hd - pd), "")
+        return None
+    if (power["source"] != "CYCPLUS Fit"
             or not huawei["start_time"] or not power["start_time"]):
         return None
     hs, ps = seconds(huawei["start_time"]), seconds(power["start_time"])
-    hd, pd = seconds(huawei["duration_hms"]), seconds(power["duration_hms"])
     start_gap, duration_gap = abs(hs - ps), abs(hd - pd)
     end_gap = abs(hs + hd - ps - pd)
     if start_gap <= 90 and duration_gap <= 120:
@@ -95,6 +125,42 @@ def marker_lookup(calendar):
             "calendar_cycle_day_estimate": (day - visible_start).days + 1 if visible_start else "",
         }
         previous, previous_marked = day, marked
+    # Marker meanings are supplied by the calendar owner. Infer unmarked
+    # segments only when bracketed by the appropriate markers and short enough
+    # to avoid assigning phases across a long undocumented gap.
+    phase_names = {
+        "menstruation_marker": "menstruation",
+        "teal_marker": "ovulation_window",
+        "purple_marker": "ovulation_window",
+        "orange_marker": "pms",
+    }
+    days = sorted(marks)
+    for i, day in enumerate(days):
+        marker = marks[day]["calendar_marker"]
+        marks[day]["calendar_phase_estimate"] = phase_names.get(marker, "unclassified")
+        marks[day]["ovulation_peak_marker"] = int(marker == "purple_marker")
+    i = 0
+    while i < len(days):
+        if marks[days[i]]["calendar_marker"] != "unmarked":
+            i += 1
+            continue
+        start = i
+        while i < len(days) and marks[days[i]]["calendar_marker"] == "unmarked":
+            i += 1
+        if start == 0 or i == len(days) or i - start > 14:
+            continue
+        left, right = days[start - 1], days[i]
+        if (date.fromisoformat(right) - date.fromisoformat(left)).days != i - start + 1:
+            continue
+        before, after = marks[left]["calendar_marker"], marks[right]["calendar_marker"]
+        phase = None
+        if before == "menstruation_marker" and after in ("teal_marker", "purple_marker"):
+            phase = "follicular_after_menses"
+        elif before in ("teal_marker", "purple_marker") and after in ("orange_marker", "menstruation_marker"):
+            phase = "luteal_before_pms"
+        if phase:
+            for day in days[start:i]:
+                marks[day]["calendar_phase_estimate"] = phase
     return marks
 
 
@@ -109,19 +175,21 @@ P_FIELDS = [
     "avg_power_w", "max_power_w", "normalized_power_w", "training_stress_score",
     "intensity_factor", "avg_cadence_rpm", "max_cadence_rpm", "calories_kcal", "elevation_gain_m",
 ]
-C_FIELDS = ["calendar_marker", "menstruation_marked", "calendar_group", "calendar_cycle_day_estimate"]
+C_FIELDS = ["calendar_marker", "menstruation_marked", "calendar_group", "calendar_cycle_day_estimate",
+            "calendar_phase_estimate", "ovulation_peak_marker"]
 FIELDS = ["ride_id", "huawei_record_id", "power_record_id", "source_status", "ride_type",
           "date", "start_time", "match_rule", "start_gap_seconds", "duration_gap_seconds",
-          "end_gap_seconds", "power_source", "huawei_duration_minutes", "power_duration_minutes",
+          "end_gap_seconds", "power_source", "power_date_status", "huawei_duration_minutes", "power_duration_minutes",
           "active_calories_per_min", "short_ride_flag", *C_FIELDS,
           *["huawei_" + key for key in H_FIELDS], *["power_" + key for key in P_FIELDS]]
 AUDIT_FIELDS = ["power_record_id", "power_source", "date", "start_time", "duration_hms",
-                "decision", "possible_duplicate_of", "matched_huawei_record_id", "match_rule",
+                "decision", "power_date_status", "possible_duplicate_of", "matched_huawei_record_id", "match_rule",
                 "start_gap_seconds", "duration_gap_seconds", "end_gap_seconds",
                 "candidate_huawei_record_ids", "reason"]
 
 
-def merge(huawei, power, calendar):
+def merge(huawei, power, calendar, zwift_activities=None):
+    power = recover_zwift_dates(power, zwift_activities or [])
     validate_workouts(huawei + power)
     cal = marker_lookup(calendar)
     hmap = {r["record_id"]: r for r in huawei}
@@ -131,7 +199,8 @@ def merge(huawei, power, calendar):
         pid = p["record_id"]
         base = dict(power_record_id=pid, power_source=p["source"], date=p["date"],
                     start_time=p["start_time"], duration_hms=p["duration_hms"],
-                    possible_duplicate_of=p["possible_duplicate_of"])
+                    possible_duplicate_of=p["possible_duplicate_of"],
+                    power_date_status=p.get("date_time_status", ""))
         audit[pid] = base
         if p["possible_duplicate_of"]:
             original = pmap.get(p["possible_duplicate_of"])
@@ -142,7 +211,7 @@ def merge(huawei, power, calendar):
             base.update(decision="excluded_repeated_view" if equal else "needs_review",
                         reason="Previously flagged repeated view; transcribed values match" if equal
                         else "Previously flagged duplicate has conflicting or missing original")
-        elif not p["date"] or not p["start_time"]:
+        elif not p["date"] or (not p["start_time"] and p.get("date_time_status") != "zwift_activity_list_date"):
             duration_only = sorted(
                 (abs(seconds(h["duration_hms"]) - seconds(p["duration_hms"])), h["record_id"])
                 for h in huawei if h["ride_type"] == "indoor" and h["date"]
@@ -153,6 +222,12 @@ def merge(huawei, power, calendar):
                         reason="Date/time missing. Duration-only candidates are not matches.")
         else:
             candidates[pid] = [c for h in huawei if (c := candidate(h, p)) is not None]
+            if p["source"] == "Zwift Companion":
+                # Date plus duration is only accepted on a day with a single
+                # Huawei indoor session. Multiple same-day rides need review.
+                dated_indoor = [h for h in huawei if h["ride_type"] == "indoor" and h["date"] == p["date"]]
+                if len(dated_indoor) != 1:
+                    candidates[pid] = []
 
     # Accept a pair only when each side has exactly one candidate.
     # This stops a ride being counted twice or linked by date alone.
@@ -165,7 +240,8 @@ def merge(huawei, power, calendar):
             hid, rule, start_gap, duration_gap, end_gap = options[0]
             row.update(decision="matched", matched_huawei_record_id=hid, match_rule=rule,
                        start_gap_seconds=start_gap, duration_gap_seconds=duration_gap, end_gap_seconds=end_gap,
-                       reason="Unique date/time and duration or end-time match")
+                       reason=("Unique list-confirmed date and duration; Zwift start time unavailable"
+                               if rule == "zwift_date_duration" else "Unique date/time and duration or end-time match"))
             matches[hid] = (p, row)
         elif options:
             row.update(decision="unresolved_ambiguous",
@@ -184,7 +260,7 @@ def merge(huawei, power, calendar):
                    ride_type=h.get("ride_type", "indoor"),
                    source_status="matched" if h and p else ("huawei_only" if h else "power_only"),
                    date=h.get("date") or p.get("date", ""), start_time=h.get("start_time") or p.get("start_time", ""),
-                   power_source=p.get("source", ""))
+                   power_source=p.get("source", ""), power_date_status=p.get("date_time_status", ""))
         for key in ["match_rule", "start_gap_seconds", "duration_gap_seconds", "end_gap_seconds"]:
             row[key] = match.get(key, "")
         for prefix, fields, source in [("huawei_", H_FIELDS, h), ("power_", P_FIELDS, p)]:
@@ -222,7 +298,9 @@ def main():
     h = read_csv(args.input_dir / "huawei_cycling_records.csv")
     p = read_csv(args.input_dir / "cycling_power_records.csv")
     c = read_csv(args.input_dir / "pepapp_calendar_records.csv")
-    rides, audit = merge(h, p, c)
+    activity_file = args.input_dir / "zwift_activity_dates.csv"
+    activities = read_csv(activity_file) if activity_file.exists() else []
+    rides, audit = merge(h, p, c, activities)
     write_csv(args.output_dir / "cycling_merged_private.csv", FIELDS, rides)
     write_csv(args.output_dir / "cycling_match_review.csv", AUDIT_FIELDS, audit)
     print("Ride rows:", len(rides))

@@ -1,5 +1,5 @@
 import unittest
-from scripts.prepare_data import H_FIELDS, P_FIELDS, candidate, marker_lookup, merge
+from scripts.prepare_data import H_FIELDS, P_FIELDS, candidate, marker_lookup, merge, recover_zwift_dates
 
 
 def huawei(record_id, day="2000-01-03", time="09:00", duration="01:00:00"):
@@ -51,6 +51,34 @@ class PreparationTests(unittest.TestCase):
         self.assertEqual(len(rides), 1)
         self.assertEqual(audit[0]["decision"], "matched")
         self.assertEqual(audit[1]["decision"], "excluded_repeated_view")
+
+    def test_zwift_date_from_activity_list(self):
+        z = power("W1", day="", time="", duration="01:00:15")
+        z.update(source="Zwift Companion", distance_km="25.0", elevation_gain_m="12",
+                 calories_kcal="420", date_time_status="not_visible")
+        activity = {"date": "2000-01-03", "distance_km": "25", "elevation_gain_m": "12",
+                    "calories_kcal": "419", "duration_display": "01:00"}
+        enriched = recover_zwift_dates([z], [activity])
+        self.assertEqual(enriched[0]["date"], "2000-01-03")
+        self.assertEqual(enriched[0]["start_time"], "")
+        self.assertEqual(z["date"], "")
+        rides, audit = merge([huawei("H1")], [z], calendar(), [activity])
+        self.assertEqual(audit[0]["match_rule"], "zwift_date_duration")
+        self.assertEqual(rides[0]["power_record_id"], "W1")
+        rides, audit = merge([huawei("H1"), huawei("H2", time="11:00")], [z], calendar(), [activity])
+        self.assertNotEqual(audit[0]["decision"], "matched")
+
+    def test_phase_estimates(self):
+        markers = ["menstruation_marker", "unmarked", "teal_marker", "purple_marker",
+                   "unmarked", "orange_marker", "menstruation_marker"]
+        cal = [{"date": f"2000-01-0{i+1}", "calendar_marker": marker,
+                "menstruation_marked": str(int(marker == "menstruation_marker"))}
+               for i, marker in enumerate(markers)]
+        marks = marker_lookup(cal)
+        self.assertEqual(marks["2000-01-02"]["calendar_phase_estimate"], "follicular_after_menses")
+        self.assertEqual(marks["2000-01-04"]["ovulation_peak_marker"], 1)
+        self.assertEqual(marks["2000-01-05"]["calendar_phase_estimate"], "luteal_before_pms")
+        self.assertEqual(marks["2000-01-06"]["calendar_phase_estimate"], "pms")
 
     def test_partial_cycle_and_missing_day(self):
         marks = marker_lookup(calendar())
