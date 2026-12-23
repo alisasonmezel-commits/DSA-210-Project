@@ -52,8 +52,8 @@ Original screenshots, exact menstrual dates, individual-level health measurement
 - [x] Research question and hypotheses
 - [x] Data collection and transcription
 - [x] Initial data cleaning, matching and calendar join
-- [ ] Exploratory data analysis
+- [ ] Exploratory data analysis (preliminary plots and descriptive statistics generated; interpretation pending)
 - [ ] Statistical analysis and interpretation
 - [ ] Final presentation
 
-The preparation code is in [scripts/prepare_data.py](scripts/prepare_data.py). The Zwift activity list resolved all previously undated Zwift records; five CYCPLUS records and four Huawei outdoor records still lack readable dates. Unconfirmed records remain available privately for review; no statistical hypothesis has been tested yet.
+The preparation code is in [scripts/prepare_data.py](scripts/prepare_data.py). The Zwift activity list resolved all previously undated Zwift records; five CYCPLUS records and four Huawei outdoor records still lack readable dates. Unconfirmed records remain available privately for review; no statistical hypothesis has been tested yet. See [exploratory analysis](docs/exploratory_analysis.md) for the first plotting step.

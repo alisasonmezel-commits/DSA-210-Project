@@ -9,3 +9,6 @@ cycling_match_review.csv
 __pycache__/
 *.pyc
 zwift_activity_dates.csv
+# Private EDA outputs include individual health measurements
+eda_*.png
+eda_descriptive_statistics.csv
