@@ -45,7 +45,13 @@ The [data collection notes](docs/data_collection.md) describe the source records
 
 This is an observational, single-person study. The results cannot establish causation or represent all cyclists. Workout intensity, recovery, route conditions and other factors may influence the results. Wearable calorie values are estimates; power measurement methods are not necessarily equivalent between apps. Calendar markers do not confirm ovulation or clinical cycle phase.
 
-Original screenshots, exact menstrual dates, individual-level health measurements, account identifiers and routes are kept private. No private data is committed here. A publication-ready dataset, if used, will be reviewed before sharing.
+Original screenshots, exact menstrual dates, raw individual-level health tables, account identifiers and routes are kept private. Selected EDA figures showing ride-level measurements without exact dates or account identifiers are included with the data owner's approval. The raw source data and summary CSVs are not committed. A publication-ready dataset, if used, will be reviewed separately before sharing.
+
+## Exploratory Analysis
+
+Six reviewed figures are available in the [EDA figure gallery](docs/exploratory_analysis.md#figure-gallery). They show data coverage, outcome distributions, group comparisons, estimated calendar periods and power comparability. The findings are descriptive; statistical tests and adjusted analysis are still pending.
+
+![Heart rate vs cycling power](figures/eda_03_heart_rate_power.png)
 
 ## Project Status
 

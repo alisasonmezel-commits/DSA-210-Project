@@ -30,7 +30,7 @@ pip install -r requirements.txt
 python scripts/eda.py --input outputs/private/cycling_merged_private.csv --output-dir outputs/private/eda
 ```
 
-The output folder contains four PNG figures and one descriptive-statistics CSV. These are generated from individual health records, so the outputs are kept private until reviewed for publication. The generation code contains no individual observations or exact dates.
+The output folder contains four PNG figures and one descriptive-statistics CSV. Selected reviewed PNG figures are available below; the private input data and descriptive-statistics CSV are excluded from the repository. The generation code contains no individual observations or exact dates.
 
 ## Follow-up EDA
 
@@ -40,7 +40,47 @@ The second EDA step adds a five-period descriptive plot and a comparability plot
 python scripts/eda_review.py --input outputs/private/cycling_merged_private.csv --output-dir outputs/private/eda
 ```
 
-This creates two additional PNG figures, a phase summary CSV and a power overlap CSV. The figures and descriptive values are privately reviewed before publication.
+This creates two additional PNG figures, a phase summary CSV and a power overlap CSV. The two reviewed figures are available below, while the detailed summary CSVs remain private.
+
+## Figure gallery
+
+The reviewed plots below contain ride-level observations but no exact workout or menstrual dates, identifiable account details, or original screenshots. They are displayed with the data owner's approval.
+
+### Data coverage and phase counts
+
+![Data coverage and phase counts](../figures/eda_01_coverage.png)
+
+The first plot shows the number of rides available for each analysis and the uneven group sizes.
+
+### Distributions of the primary outcomes
+
+![Distributions of the primary outcomes](../figures/eda_02_distributions.png)
+
+Power values are displayed separately for CYCPLUS and Zwift.
+
+### Heart rate and average power
+
+![Heart rate and average power](../figures/eda_03_heart_rate_power.png)
+
+This is an unadjusted association, not a test of the difference at comparable power.
+
+### Menstruation-marked versus other calendar days
+
+![Menstruation-marked versus other calendar days](../figures/eda_04_group_comparisons.png)
+
+The points are individual rides and the boxes summarize group distributions.
+
+### Estimated calendar periods
+
+![Estimated calendar periods](../figures/eda_05_phase_comparisons.png)
+
+The phase comparisons are descriptive because several groups have very few observations.
+
+### Power comparability and recording period
+
+![Power comparability and recording period](../figures/eda_06_power_comparability.png)
+
+The overlapping ranges and monthly recording-source coverage highlight limitations for adjusted analysis.
 
 ## Next step
 

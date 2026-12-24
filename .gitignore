@@ -11,6 +11,7 @@ __pycache__/
 zwift_activity_dates.csv
 # Private EDA outputs include individual health measurements
 eda_*.png
+!figures/eda_*.png
 eda_descriptive_statistics.csv
 eda_phase_statistics.csv
 eda_power_overlap.csv
