@@ -1,6 +1,6 @@
 # Preliminary exploratory data analysis
 
-The first EDA step uses the private combined ride table to examine which observations are available and how the main outcomes are distributed. No hypothesis tests or regression models have been run yet.
+The EDA uses the private combined ride table to examine which observations are available and how the main outcomes are distributed. No hypothesis tests or regression models have been run yet.
 
 ## Analysis sample
 
@@ -32,6 +32,16 @@ python scripts/eda.py --input outputs/private/cycling_merged_private.csv --outpu
 
 The output folder contains four PNG figures and one descriptive-statistics CSV. These are generated from individual health records, so the outputs are kept private until reviewed for publication. The generation code contains no individual observations or exact dates.
 
+## Follow-up EDA
+
+The second EDA step adds a five-period descriptive plot and a comparability plot displaying the shared power ranges and monthly source coverage. Unclassified calendar periods are excluded from the five-period comparison; the primary calendar grouping remains binary. Report means, medians and dispersion for classified periods. Because some source-period groups are very small, show individual observations and medians rather than treating all phase comparisons as statistically reliable.
+
+```bash
+python scripts/eda_review.py --input outputs/private/cycling_merged_private.csv --output-dir outputs/private/eda
+```
+
+This creates two additional PNG figures, a phase summary CSV and a power overlap CSV. The figures and descriptive values are privately reviewed before publication.
+
 ## Next step
 
-Interpret the distributions, examine common power ranges and potential source/time confounding, and consider the small and uneven calendar group sizes before choosing statistical tests. The unadjusted heart-rate plot does not test heart rate at comparable power. Results from repeated sessions of one person cannot be interpreted as independent participants.
+The [statistical analysis plan](statistical_analysis_plan.md) specifies the proposed tests, common-support checks and limitations. The unadjusted heart-rate plot does not test heart rate at comparable power. No statistical hypothesis has been tested yet.
