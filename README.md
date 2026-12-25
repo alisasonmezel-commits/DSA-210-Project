@@ -49,7 +49,7 @@ Original screenshots, exact menstrual dates, raw individual-level health tables,
 
 ## Exploratory Analysis
 
-Six reviewed figures are available in the [EDA figure gallery](docs/exploratory_analysis.md#figure-gallery). They show data coverage, outcome distributions, group comparisons, estimated calendar periods and power comparability. The findings are descriptive; statistical tests and adjusted analysis are still pending.
+Six reviewed figures are available in the [EDA figure gallery](docs/exploratory_analysis.md#figure-gallery). They show data coverage, outcome distributions, group comparisons, estimated calendar periods and power comparability. These figures summarize the descriptive findings. Initial Welch comparisons for power and estimated energy expenditure are reported in [hypothesis testing](docs/hypothesis_testing.md).
 
 ![Heart rate vs cycling power](figures/eda_03_heart_rate_power.png)
 
@@ -59,7 +59,9 @@ Six reviewed figures are available in the [EDA figure gallery](docs/exploratory_
 - [x] Data collection and transcription
 - [x] Initial data cleaning, matching and calendar join
 - [x] Exploratory data analysis and descriptive review
-- [ ] Statistical analysis and interpretation
+- [x] Initial Welch tests for power and estimated active calories/min
+- [ ] Adjusted heart-rate analysis and joint interpretation
 - [ ] Final presentation
 
-The preparation code is in [scripts/prepare_data.py](scripts/prepare_data.py). The Zwift activity list resolved all previously undated Zwift records; five CYCPLUS records and four Huawei outdoor records still lack readable dates. Unconfirmed records remain available privately for review; no statistical hypothesis has been tested yet. See [exploratory analysis](docs/exploratory_analysis.md) and the [statistical analysis plan](docs/statistical_analysis_plan.md) for the next steps.
+The preparation code is in [scripts/prepare_data.py](scripts/prepare_data.py). The Zwift activity list resolved all previously undated Zwift records; five CYCPLUS records and four Huawei outdoor records still lack readable dates. Unconfirmed records remain available privately for review. See [exploratory analysis](docs/exploratory_analysis.md), the [statistical analysis plan](docs/statistical_analysis_plan.md) and [initial test results](docs/hypothesis_testing.md). The adjusted heart-rate analysis and joint Holm correction remain pending.
+

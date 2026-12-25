@@ -1,6 +1,6 @@
 # Preliminary exploratory data analysis
 
-The EDA uses the private combined ride table to examine which observations are available and how the main outcomes are distributed. No hypothesis tests or regression models have been run yet.
+The EDA uses the private combined ride table to examine which observations are available and how the main outcomes are distributed. This exploratory stage preceded hypothesis testing and regression.
 
 ## Analysis sample
 
@@ -84,4 +84,5 @@ The overlapping ranges and monthly recording-source coverage highlight limitatio
 
 ## Next step
 
-The [statistical analysis plan](statistical_analysis_plan.md) specifies the proposed tests, common-support checks and limitations. The unadjusted heart-rate plot does not test heart rate at comparable power. No statistical hypothesis has been tested yet.
+The [statistical analysis plan](statistical_analysis_plan.md) specifies the proposed tests, common-support checks and limitations. The unadjusted heart-rate plot does not test heart rate at comparable power. The [initial Welch results](hypothesis_testing.md) cover power and estimated energy expenditure; the adjusted heart-rate model remains pending.
+

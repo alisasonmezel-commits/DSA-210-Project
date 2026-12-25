@@ -16,3 +16,5 @@ eda_descriptive_statistics.csv
 eda_phase_statistics.csv
 eda_power_overlap.csv
 eda_findings_private.md
+# Local statistical results
+welch_test_results.csv
