@@ -21,5 +21,5 @@ Welch's test does not assume equal variances. It still relies on assumptions abo
 - A sensitivity model can omit aligned-end matches and consider chronological training changes, but any model that is unstable or too sparse will be reported descriptively rather than interpreted as a reliable test.
 - No model can identify a causal hormonal effect from these observational records. Estimated energy expenditure is a wearable-derived metric, not a direct measurement of metabolism.
 
-This plan records the choices made before hypothesis testing. The [initial Welch test results](hypothesis_testing.md) are now available; the adjusted heart-rate regression and joint Holm correction remain pending.
+This plan records the choices made before hypothesis testing. The [initial Welch test results](hypothesis_testing.md) are now available; the [adjusted heart-rate regression and joint Holm correction](regression_analysis.md) are now available.
 

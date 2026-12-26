@@ -84,5 +84,5 @@ The overlapping ranges and monthly recording-source coverage highlight limitatio
 
 ## Next step
 
-The [statistical analysis plan](statistical_analysis_plan.md) specifies the proposed tests, common-support checks and limitations. The unadjusted heart-rate plot does not test heart rate at comparable power. The [initial Welch results](hypothesis_testing.md) cover power and estimated energy expenditure; the adjusted heart-rate model remains pending.
+The [statistical analysis plan](statistical_analysis_plan.md) specifies the proposed tests, common-support checks and limitations. The unadjusted heart-rate plot does not test heart rate at comparable power. The [initial Welch results](hypothesis_testing.md) cover power and estimated energy expenditure; the [adjusted heart-rate analysis and Holm correction](regression_analysis.md) are also available.
 

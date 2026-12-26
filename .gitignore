@@ -18,3 +18,8 @@ eda_power_overlap.csv
 eda_findings_private.md
 # Local statistical results
 welch_test_results.csv
+regression_results.csv
+regression_diagnostics.csv
+regression_common_support.csv
+holm_results.csv
+regression_diagnostics_private.png

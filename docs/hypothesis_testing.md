@@ -32,9 +32,9 @@ The estimated difference is the menstruation-marked mean minus the other-day mea
 
 One day includes two eligible Huawei rides. Averaging the measurements within each day gives 10 marked days and 51 other days, a mean difference of -0.059 kcal/min, a nominal 95% CI of [-0.466, 0.348], and p = 0.764 (Welch t = -0.304, df = 19.26). This produces a similar conclusion to the ride-level comparison, but it does not eliminate correlation between different days.
 
-## Next analysis
+## Joint testing
 
-The adjusted heart-rate model remains pending. The reported p-values are unadjusted. Once that analysis is available, the three planned testable primary comparisons (adjusted heart rate, Zwift power and Huawei estimated active calories/min) will be evaluated together using the Holm correction. The day-level sensitivity comparison is not part of that primary comparison family.
+The reported p-values above are unadjusted. The [adjusted heart-rate analysis and Holm correction](regression_analysis.md) evaluate the three planned testable primary comparisons (adjusted heart rate, Zwift power and Huawei estimated active calories/min) together. The day-level sensitivity comparison is not part of that primary comparison family.
 
 ## Reproduce locally
 

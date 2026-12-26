@@ -49,7 +49,7 @@ Original screenshots, exact menstrual dates, raw individual-level health tables,
 
 ## Exploratory Analysis
 
-Six reviewed figures are available in the [EDA figure gallery](docs/exploratory_analysis.md#figure-gallery). They show data coverage, outcome distributions, group comparisons, estimated calendar periods and power comparability. These figures summarize the descriptive findings. Initial Welch comparisons for power and estimated energy expenditure are reported in [hypothesis testing](docs/hypothesis_testing.md).
+Six reviewed figures are available in the [EDA figure gallery](docs/exploratory_analysis.md#figure-gallery). They show data coverage, outcome distributions, group comparisons, estimated calendar periods and power comparability. These figures summarize the descriptive findings. Initial Welch comparisons for power and estimated energy expenditure are reported in [hypothesis testing](docs/hypothesis_testing.md). The [adjusted heart-rate model and Holm results](docs/regression_analysis.md) complete the planned statistical analysis.
 
 ![Heart rate vs cycling power](figures/eda_03_heart_rate_power.png)
 
@@ -60,8 +60,8 @@ Six reviewed figures are available in the [EDA figure gallery](docs/exploratory_
 - [x] Initial data cleaning, matching and calendar join
 - [x] Exploratory data analysis and descriptive review
 - [x] Initial Welch tests for power and estimated active calories/min
-- [ ] Adjusted heart-rate analysis and joint interpretation
+- [x] Adjusted heart-rate analysis and Holm correction
 - [ ] Final presentation
 
-The preparation code is in [scripts/prepare_data.py](scripts/prepare_data.py). The Zwift activity list resolved all previously undated Zwift records; five CYCPLUS records and four Huawei outdoor records still lack readable dates. Unconfirmed records remain available privately for review. See [exploratory analysis](docs/exploratory_analysis.md), the [statistical analysis plan](docs/statistical_analysis_plan.md) and [initial test results](docs/hypothesis_testing.md). The adjusted heart-rate analysis and joint Holm correction remain pending.
+The preparation code is in [scripts/prepare_data.py](scripts/prepare_data.py). The Zwift activity list resolved all previously undated Zwift records; five CYCPLUS records and four Huawei outdoor records still lack readable dates. Unconfirmed records remain available privately for review. See [exploratory analysis](docs/exploratory_analysis.md), the [statistical analysis plan](docs/statistical_analysis_plan.md) and [initial test results](docs/hypothesis_testing.md). See the [regression analysis and joint interpretation](docs/regression_analysis.md) for the final statistical comparisons.
 
