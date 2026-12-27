@@ -1,6 +1,6 @@
 # Data collection
 
-I collected screenshots of my cycling workouts and menstrual calendar because the apps do not provide all the information in one dataset. At this stage, the sources are still separate.
+I collected screenshots of my cycling workouts and menstrual calendar because the apps do not provide all the information in one dataset. The source tables were transcribed separately before matching. The Zwift rides are my own rides recorded through a shared profile; the profile identifier is excluded.
 
 ## Cycling records
 
@@ -20,10 +20,10 @@ I transcribed the calendar into a separate table with 143 daily records. I recor
 
 - Each workout screenshot was assigned a source-specific record ID.
 - I kept rides on the same day separate. A date alone is not enough to identify a workout.
-- Four Huawei records and five CYCPLUS records have dates or times that could not be read clearly. The dates and times are also not visible in the 21 Zwift screenshots. These fields were left blank rather than estimated.
+- Four Huawei records and five CYCPLUS records have dates or times that could not be read clearly. The dates and times were not visible in the 21 detailed Zwift screenshots. All 21 dates were subsequently recovered from the activity-list screenshots using the matching rules in [data preparation](data_preparation.md); their missing start times were not guessed.
 - I retained source-specific metrics and units. Huawei's estimated outdoor power is distinct from the power values reported by other apps; the measurement method for the latter has not yet been verified.
-- Exact dates, individual health measurements, names, account identifiers, routes and original screenshots are not uploaded to this repository. The individual-level tables are kept privately.
+- Exact dates, names, account identifiers, routes and original screenshots are not uploaded to this repository. The individual-level tables are kept privately; selected approved plots show ride-level measurements without exact dates or account identifiers.
 
-## Next step
+## Next steps in the completed workflow
 
-Review suspected duplicates, verify missing dates where possible, and match the same workouts across apps using date, start time and duration before joining them to the calendar. No statistical analysis has been performed yet.
+See [data preparation](data_preparation.md) for duplicate review, matching and the calendar join, [exploratory analysis](exploratory_analysis.md) for the figures, and [regression and joint results](regression_analysis.md) for the final statistical comparisons.
