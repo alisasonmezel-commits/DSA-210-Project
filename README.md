@@ -1,107 +1,107 @@
 # Cycling Through the Cycle
-### Menstrual Cycle and Cycling Performance | DSA 210 Course Project
+*Menstrual Cycle and Cycling Performance | DSA 210 Project*
 
-## Overview
+## Motivation
 
-As a cyclist, I wanted to understand whether my performance changes across my menstrual cycle. I combined my own cycling and menstrual calendar records from four apps to study heart rate, power output and estimated energy expenditure.
+I cycle regularly and track my workouts using different apps. I was curious whether my menstrual cycle was related to my performance on the bike. Instead of comparing speed alone, I wanted to look at my heart rate, power output and estimated calorie expenditure.
 
-The main finding is that **none of the three planned comparisons was statistically significant at the 0.05 level after Holm correction**. The adjusted heart-rate estimate was lower on menstruation-marked days, but the confidence interval included zero. The data are too limited to conclude that the cycle has no association with performance.
+## Research question
 
-## Research question and hypotheses
+Do my cycling performance metrics differ between menstruation-marked days and other days of my cycle?
 
-How is the menstrual cycle associated with my cycling performance?
-
-| Outcome | Null hypothesis (H0) | Alternative hypothesis (HA) |
+| Metric | Null hypothesis (H0) | Alternative hypothesis (HA) |
 | --- | --- | --- |
-| Average heart rate at comparable power | No adjusted difference between calendar groups | An adjusted difference exists |
-| Average cycling power (W) | No difference in mean power between calendar groups | A difference in mean power exists |
-| Estimated active calories/min | No difference in mean estimated active calories/min | A difference in mean estimated active calories/min exists |
+| Average heart rate | No difference at comparable power, duration and source | There is a difference |
+| Average power | No difference in mean power | There is a difference |
+| Estimated active calories/min | No difference in mean calories/min | There is a difference |
 
-The primary comparison is between menstruation-marked days and other calendar days. All three hypotheses are two-sided. Other calendar phases, cadence and additional training metrics are supporting descriptive information. App-estimated phases are not confirmed physiological phases.
+The main comparison is between days marked as menstruation in my calendar and other calendar days. I used two-sided tests with a significance level of 0.05. I also explored the other estimated cycle phases descriptively, since some groups had very few rides.
 
-## Data
+## My data
 
-My records cover approximately August–December 2026.
+I used my own records from approximately August to December 2026.
 
-| Source | Measurements |
+| App | Data used |
 | --- | --- |
-| Pepapp | Menstrual calendar markers and estimated cycle periods |
-| Huawei Health | Indoor/outdoor workouts, heart rate, duration, estimated energy expenditure |
-| CYCPLUS Fit | Power, cadence, speed, distance and training metrics |
-| Zwift Companion | Power, cadence, distance, duration and elevation |
+| Pepapp | Menstrual calendar and estimated cycle phases |
+| Huawei Health | Heart rate, workout duration and estimated calories |
+| CYCPLUS Fit | Power (watts), cadence and other cycling metrics |
+| Zwift Companion | Power, cadence, distance and duration |
 
-The Zwift activities are my own rides recorded through a shared account; its profile name is not used as evidence of who rode. See the [data collection notes](docs/data_collection.md) for the original record counts and the [data preparation notes](docs/data_preparation.md) for the matching rules.
+The Zwift rides are mine, although I recorded them through a shared account.
 
-| Analysis coverage | Count |
-| --- | ---: |
-| Combined ride records | 68 |
-| Calendar-linked rides | 64 |
-| Eligible indoor rides (at least 10 minutes) | 63 |
-| Matched rides with complete heart rate and power | 57 |
+The data were collected from screenshots, so some workouts appeared in more than one app. I matched these records using available dates, times and workout durations, removed confirmed duplicate views and left uncertain matches unresolved.
 
-## Methodology
+- **68** combined ride records
+- **64** rides linked to the calendar
+- **63** eligible indoor rides lasting at least 10 minutes
+- **57** matched rides with both heart rate and power available
 
-1. Transcribe app records, standardize units and exclude confirmed duplicate views.
-2. Match rides across apps using date, start time and duration, with separate rules for Zwift dates and aligned-end matches. Keep distinct same-day rides separate and leave uncertain matches unresolved.
-3. Join the rides to the calendar and filter the primary analysis to eligible indoor rides.
-4. Explore distributions, group sizes, correlations and power comparability before selecting the statistical analyses.
-5. Use source-specific two-sided Welch t-tests for power and Huawei estimated active calories/min. If a group has fewer than five usable observations, report descriptive statistics only.
-6. Fit a multiple linear regression for average heart rate using calendar group, average power, power source and workout duration. Inspect residuals and check robustness.
-7. Apply Holm correction to the three testable primary hypotheses at alpha = 0.05.
+More details: [Data collection](docs/data_collection.md) and [data preparation](docs/data_preparation.md).
 
-The [statistical analysis plan](docs/statistical_analysis_plan.md) was documented before computing the hypothesis-test results.
+## Analysis
 
-## Exploratory analysis
+I focused on indoor rides for the main analysis because indoor and outdoor cycling conditions can differ.
+
+- **Exploratory data analysis:** Compare distributions, group sizes and the relationship between heart rate and power.
+- **Welch's t-tests:** Compare average power separately for each power source, and estimated active calories per minute. Groups with fewer than five observations were kept descriptive.
+- **Multiple linear regression:** Compare average heart rate while accounting for average power, ride duration and power source.
+- **Holm correction:** Adjust the p-values because I tested three primary hypotheses.
+
+The test choices were documented before calculating the results in the [analysis plan](docs/statistical_analysis_plan.md).
+
+## Visualizations
 
 ![Heart rate versus average power](figures/eda_03_heart_rate_power.png)
 
-The scatterplot motivates controlling for power when comparing heart rate. Source-specific power ranges differ, so I did not pool the unadjusted power measurements across apps.
+Heart rate generally increases with power. This is why comparing heart rate without considering how hard I was cycling could give a misleading result. The power measurements from CYCPLUS and Zwift were also kept separate for the unadjusted comparisons.
 
-The [six-figure gallery](docs/exploratory_analysis.md#figure-gallery) includes record coverage, distributions, group comparisons, estimated calendar periods and shared power ranges. Each figure explains the relevant sample and limitations.
+[View all six graphs](docs/exploratory_analysis.md#figure-gallery).
 
 ## Results
 
-Differences are the menstruation-marked group minus the other-day group. The heart-rate coefficient is adjusted for power, duration and source; the other differences are unadjusted within their respective sources. Confidence intervals are nominal 95% intervals.
+The table shows the estimated difference between menstruation-marked days and other days. A negative value means the estimated metric was lower on marked days. The intervals are nominal 95% confidence intervals.
 
-| Outcome | Marked / other rides | Estimated difference | 95% CI | Raw p | Holm p |
+| Metric | Marked / other rides | Difference | 95% CI | Raw p-value | Holm p-value |
 | --- | ---: | ---: | --- | ---: | ---: |
-| Adjusted average heart rate | 9 / 48 | -2.68 bpm | [-5.76, 0.40] | 0.0871 | 0.2613 |
-| Average power (Zwift) | 6 / 15 | -3.67 W | [-17.62, 10.29] | 0.5865 | 1.0000 |
-| Estimated active calories/min (Huawei) | 10 / 52 | -0.074 kcal/min | [-0.481, 0.332] | 0.7066 | 1.0000 |
+| Adjusted heart rate | 9 / 48 | -2.68 bpm | [-5.76, 0.40] | 0.0871 | 0.2613 |
+| Power (Zwift) | 6 / 15 | -3.67 W | [-17.62, 10.29] | 0.5865 | 1.0000 |
+| Active calories/min (Huawei) | 10 / 52 | -0.074 kcal/min | [-0.481, 0.332] | 0.7066 | 1.0000 |
 
-- **Heart rate:** The regression explained 67.8% of the in-sample variation (R²). The adjusted calendar-group estimate remained uncertain with HC3 robust standard errors, shared-power-range restriction, omission of aligned-end matches and an elapsed-time trend.
-- **Power:** Zwift's observed mean was slightly lower on marked days. CYCPLUS showed the opposite descriptive pattern (+24.18 W), but only three marked rides were available, so no CYCPLUS hypothesis test was conducted.
-- **Estimated active calories/min:** The observed difference was small. Aggregating rides from the same day gave a similar result.
+- **Heart rate:** The model estimated a lower heart rate on menstruation-marked days at comparable power, duration and source. However, the difference was not statistically significant. The regression had an R² of 0.678; alternative model checks also gave uncertain calendar-group estimates.
+- **Power:** Zwift showed a small negative difference. CYCPLUS showed a positive difference of 24.18 W, but I only had three marked rides from that source, so I did not run a hypothesis test for it.
+- **Calories:** The estimated difference per minute was small. Comparing daily averages instead of individual rides gave a similar result.
 
-[Welch tests and effect sizes](docs/hypothesis_testing.md) · [Regression diagnostics and Holm correction](docs/regression_analysis.md)
+Detailed results: [Welch tests and effect sizes](docs/hypothesis_testing.md) and [regression and Holm correction](docs/regression_analysis.md).
 
 ## Conclusion
 
-The three primary null hypotheses could not be rejected. In this dataset, I did not find sufficient evidence that average power, estimated active calories per minute, or heart rate at comparable modeled workload differed between menstruation-marked days and other calendar days.
+None of the three null hypotheses could be rejected at the 0.05 level. This does not mean that my menstrual cycle has no relationship with cycling performance. It means that these records did not provide enough statistical evidence to establish a difference.
 
-The negative adjusted heart-rate estimate is a useful starting point for further investigation, not a basis for claiming a physiological effect. With more records across several additional cycles, a more standardized training protocol and better-balanced groups, a future analysis could estimate the associations more precisely.
+If I continued this project, I would collect data over more cycles and try to compare workouts with similar intensity and duration. In particular, I would like to see whether the lower adjusted heart rate appears consistently in a larger dataset.
 
-## Limitations and privacy
+## Limitations
 
-- This is a single-person observational project; repeated rides and cycles are not independent people. The uncertainty estimates are exploratory, not confirmatory, and cannot establish causation.
-- The groups are uneven, and the source-specific shared power ranges contain only 19 matched rides. A common linear relationship across sources is an approximation.
-- Training intensity, recovery, chronological training changes and other factors may confound the results.
-- Calendar markers are estimates, and wearable-derived energy expenditure is not a direct metabolic measurement. Power measurements across apps may not be equivalent.
-- Some ambiguous or missing dates could not be recovered; those records were not forced into the joined analysis.
-- Exact workout and menstrual dates, original screenshots, account identifiers, routes and individual-level data tables are kept private. The selected plots contain ride-level points without exact dates or account identifiers and are shared with the data owner's approval. The public repository contains code, synthetic test cases and reported results, but the original data are not publicly downloadable; exact reproduction therefore requires authorized access to the private source data.
+- All the records belong to one cyclist, so the results cannot be generalized to other cyclists. Repeated rides may also be correlated.
+- There were fewer menstruation-marked rides, and only 19 matched rides fell within the shared power ranges. The regression and statistical tests are exploratory, not causal.
+- Recovery, workout intensity and changes over time could also influence performance.
+- Pepapp's phase labels are calendar estimates. Calories are wearable estimates, and power measurements across apps may differ.
+- Some dates and matches could not be verified, so the usable sample was smaller than the original record count.
 
-## Reproducibility
+## Code and privacy
 
-Python, pandas, NumPy, SciPy and Matplotlib were used for the data workflow and tests. AI-assisted coding, analysis and documentation support was used; the underlying records are my own.
+The project uses Python, pandas, NumPy, SciPy and Matplotlib. I used AI assistance for coding, analysis and documentation; the underlying records are my own.
 
-Install dependencies and run the tests (which use fictional data):
+My original screenshots, raw data, exact dates, account identifiers and routes are private. The published graphs show individual measurements without exact dates or account identifiers. The code and aggregate results are available here, but repeating the exact analysis requires authorized access to the private data.
+
+The tests use fictional data and can be run without my records:
 
 ```bash
 pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
 
-With the authorized private source files in `data/private/` (see [input requirements](docs/data_preparation.md#running-the-code)), the full workflow is:
+To reproduce the full analysis locally with the [required private inputs](docs/data_preparation.md#running-the-code):
 
 ```bash
 python scripts/prepare_data.py --input-dir data/private --output-dir outputs/private
@@ -110,12 +110,3 @@ python scripts/eda_review.py --input outputs/private/cycling_merged_private.csv 
 python scripts/hypothesis_tests.py --input outputs/private/cycling_merged_private.csv --output-dir outputs/private
 python scripts/regression_analysis.py --input outputs/private/cycling_merged_private.csv --output-dir outputs/private
 ```
-
-## Project documentation
-
-- [Data collection](docs/data_collection.md)
-- [Data preparation and matching](docs/data_preparation.md)
-- [Exploratory analysis and figure gallery](docs/exploratory_analysis.md)
-- [Statistical analysis plan](docs/statistical_analysis_plan.md)
-- [Hypothesis testing](docs/hypothesis_testing.md)
-- [Regression and multiple-testing results](docs/regression_analysis.md)
