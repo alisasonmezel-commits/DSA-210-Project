@@ -98,7 +98,7 @@ If I continued this project, I would collect data over more cycles and try to co
 
 ## Code and privacy
 
-The project uses Python, pandas, NumPy, SciPy and Matplotlib. I used AI assistance for coding, analysis and documentation; the underlying records are my own.
+The project uses Python, pandas, NumPy, SciPy and Matplotlib. AI assistance was used throughout the project.
 
 My original screenshots, raw data, exact dates, account identifiers and routes are private. The published graphs show individual measurements without exact dates or account identifiers. The code and aggregate results are available here, but repeating the exact analysis requires authorized access to the private data.
 
