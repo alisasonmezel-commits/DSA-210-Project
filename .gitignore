@@ -23,3 +23,9 @@ regression_diagnostics.csv
 regression_common_support.csv
 holm_results.csv
 regression_diagnostics_private.png
+
+# Exploratory results and fictional demo outputs
+calorie_sensitivity_results.csv
+outputs/demo/
+final_results.png
+!figures/final_results.png

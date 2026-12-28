@@ -5,6 +5,12 @@
 
 I cycle regularly and track my workouts using different apps. I was curious whether my menstrual cycle was related to my performance on the bike. Instead of comparing speed alone, I wanted to look at my heart rate, power output and estimated calorie expenditure.
 
+## Main findings
+
+None of the three primary comparisons was statistically significant after adjusting for multiple tests. I found a possible difference in heart rate at comparable power, but the confidence interval was too wide to draw a firm conclusion.
+
+![Estimated differences and confidence intervals for the three primary comparisons](figures/final_results.png)
+
 ## Research question
 
 Do my cycling performance metrics differ between menstruation-marked days and other days of my cycle?
@@ -70,13 +76,15 @@ The table shows the estimated difference between menstruation-marked days and ot
 
 - **Heart rate:** The model estimated a lower heart rate on menstruation-marked days at comparable power, duration and source. However, the difference was not statistically significant. The regression had an R² of 0.678; alternative model checks also gave uncertain calendar-group estimates.
 - **Power:** Zwift showed a small negative difference. CYCPLUS showed a positive difference of 24.18 W, but I only had three marked rides from that source, so I did not run a hypothesis test for it.
-- **Calories:** The estimated difference per minute was small. Comparing daily averages instead of individual rides gave a similar result.
+- **Calories:** The estimated difference per minute was small. Comparing daily averages instead of individual rides gave a similar result. In an additional exploratory regression adjusting for power, duration and source, the estimated difference was -0.292 kcal/min (HC3 95% CI: [-0.643, 0.060]). [Calorie sensitivity analysis](docs/calorie_sensitivity.md).
 
 Detailed results: [Welch tests and effect sizes](docs/hypothesis_testing.md) and [regression and Holm correction](docs/regression_analysis.md).
 
 ## Conclusion
 
 None of the three null hypotheses could be rejected at the 0.05 level. This does not mean that my menstrual cycle has no relationship with cycling performance. It means that these records did not provide enough statistical evidence to establish a difference.
+
+After looking at my results, I read a systematic review on menstrual cycle and exercise performance and a study of cycling at controlled intensity. The findings were not always consistent across outcomes or participants. Both helped me put my own limited dataset into perspective. [Research context and references](docs/research_context.md).
 
 If I continued this project, I would collect data over more cycles and try to compare workouts with similar intensity and duration. In particular, I would like to see whether the lower adjusted heart rate appears consistently in a larger dataset.
 
@@ -101,6 +109,14 @@ pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
 
+To try the entire workflow without access to my personal records:
+
+```bash
+python scripts/run_demo.py
+```
+
+This generates 84 fictional rides and runs the analysis on them. The demo results are separate from the actual project findings; they are not based on my data. [How the demo works](docs/demo.md).
+
 To reproduce the full analysis locally with the [required private inputs](docs/data_preparation.md#running-the-code):
 
 ```bash
@@ -109,4 +125,6 @@ python scripts/eda.py --input outputs/private/cycling_merged_private.csv --outpu
 python scripts/eda_review.py --input outputs/private/cycling_merged_private.csv --output-dir outputs/private/eda
 python scripts/hypothesis_tests.py --input outputs/private/cycling_merged_private.csv --output-dir outputs/private
 python scripts/regression_analysis.py --input outputs/private/cycling_merged_private.csv --output-dir outputs/private
+python scripts/calorie_sensitivity.py --input outputs/private/cycling_merged_private.csv --output-dir outputs/private
+python scripts/plot_final_results.py --welch outputs/private/welch_test_results.csv --regression outputs/private/regression_results.csv --holm outputs/private/holm_results.csv --output outputs/private/final_results.png
 ```
